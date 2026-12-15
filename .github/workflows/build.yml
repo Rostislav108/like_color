@@ -28,6 +28,21 @@ jobs:
           python -m pip install --upgrade pip
           pip install buildozer cython==0.29.36
 
+      - name: Patch buildozer (ignore preview build-tools)
+        run: |
+          python - <<'PY'
+          import pathlib
+          import buildozer
+
+          p = pathlib.Path(buildozer.__file__).parent / "targets" / "android.py"
+          s = p.read_text()
+          old = "build_tools_versions.append(parse(version))"
+          new = "if 'rc' not in version:\n                build_tools_versions.append(parse(version))"
+          print("found:", old in s)
+          s = s.replace(old, new)
+          p.write_text(s)
+          PY
+
       - name: Build APK
         run: |
           buildozer -v android debug
