@@ -54,3 +54,21 @@ buildozer android debug
 Через GitHub Actions: коммит в ветку `main` запускает workflow **Build APK**,
 результат (файл `.apk`) лежит в артефактах запуска (Actions → нужный запуск →
 Artifacts → `like-color-apk`).
+
+## Готовый файл
+
+`likecolor-1.0-arm64-v8a-debug.apk` (42 МБ) лежит рядом с проектом:
+`G:\like_color\likecolor-1.0-arm64-v8a-debug.apk`
+
+- пакет: `org.likecolor.likecolor`, версия 1.0, minSdk 24 (Android 7.0+), targetSdk 33;
+- архитектура: arm64-v8a;
+- подпись: debug-ключ (для публикации в RuStore лучше собрать release и подписать
+  собственным keystore).
+
+## Публикация в RuStore (кратко)
+
+1. Зайти на `rustore.ru/developer` через VK ID → аккаунт «физическое лицо» (бесплатно, сразу).
+2. «Добавить приложение»: название **Like Color**, категория «Развлечения»,
+   возрастной рейтинг 0+, описание из этого README.
+3. Иконка — `assets/icon.png` (512×512), скриншоты — папка `screenshots/` (1080×1920).
+4. Загрузить APK, заполнить карточку, отправить на модерацию (обычно 1–3 дня, до 7).
