@@ -161,17 +161,36 @@ class Root(FloatLayout):
         self.card.size = (cw, ch)
         self.card.pos = ((w - cw) / 2.0, h - ch - h * 0.04)
 
-        lw, lh = w * 0.92, h * 0.27
+        lw, lh = w * 0.92, h * 0.33
         self.label.size = (lw, lh)
-        self.label.pos = (w * 0.04, h * 0.02)
+        self.label.pos = (w * 0.04, h * 0.015)
         self.label.text_size = (lw, lh)
-        self.label.font_size = w * 0.036
+        self._fit_font()
+
+    def _fit_font(self):
+        """Подбирает максимальный шрифт, при котором текст занимает всё место под картой."""
+        lw, lh = self.label.size
+        if not self.label.text:
+            return
+        self.label.text_size = (lw, None)
+        size = lh
+        while size > 8:
+            self.label.font_size = size
+            self.label.texture_update()
+            tw, th = self.label.texture_size
+            if th <= lh and tw <= lw:
+                break
+            size -= 2
+        self.label.font_size = size
+        self.label.text_size = (lw, lh)
+        self.label.texture_update()
 
     # ------------- состояние -------------
     def _apply_state(self):
         idx = self.state.get("index", 0)
         face, text = CARDS[idx]
         self.label.text = text
+        self._fit_font()
         if self.state.get("flipped"):
             self.flipped = True
             self.card.source = asset(face)
@@ -194,6 +213,7 @@ class Root(FloatLayout):
         face, text = CARDS[idx]
         self.flipped = True
         self.label.text = text
+        self._fit_font()
         self.card.flip(asset(face))
         self.state["flipped"] = True
         save_state(self.state_path, self.state)

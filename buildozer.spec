@@ -11,7 +11,7 @@ package.domain = org.likecolor
 source.dir = .
 source.include_exts = py,png,jpg,kv,json,atlas
 
-version = 1.0
+version = 1.1
 
 # Зависимости
 requirements = python3,kivy
