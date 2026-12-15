@@ -53,7 +53,7 @@ jobs:
 
           p = Path(".buildozer/android/platform/python-for-android/pythonforandroid/build.py")
           s = p.read_text()
-          old = '        if pure_python:\n            # Direct whl file to avoid resolving again\n            processed_modules.append(module["download_info"]["url"])'
+          old = '        if pure_python:\n            processed_modules.append(module["download_info"]["url"])'
           new = '        if pure_python and mname.lower() != "charset-normalizer":\n            processed_modules.append(module["download_info"]["url"])'
           print("patch found:", old in s)
           s = s.replace(old, new)
