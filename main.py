@@ -91,6 +91,7 @@ class FlipCard(Image):
     """Карта, которая переворачивается вокруг вертикальной оси."""
 
     scale_x = NumericProperty(1.0)
+    lift = NumericProperty(1.0)
 
     def __init__(self, back_path, **kwargs):
         super().__init__(source=back_path, allow_stretch=True, keep_ratio=True, **kwargs)
@@ -101,7 +102,8 @@ class FlipCard(Image):
             self._t2 = Translate(0, 0, 0)
         with self.canvas.after:
             self._pop = PopMatrix()
-        self.bind(pos=self._sync, size=self._sync, scale_x=self._apply_scale)
+        self.bind(pos=self._sync, size=self._sync, scale_x=self._apply_scale,
+                  lift=self._apply_scale)
         self._sync()
 
     def _sync(self, *args):
@@ -112,12 +114,13 @@ class FlipCard(Image):
 
     def _apply_scale(self, *args):
         self._sc.x = max(self.scale_x, 0.01)
+        self._sc.y = self.lift
 
-    def flip(self, face_src, duration=0.7):
-        """Переворачивает карту: рубашка -> лицо."""
+    def flip(self, face_src, duration=1.2):
+        """Переворачивает карту: рубашка -> лицо (полный оборот за 1,2 с)."""
         half = duration / 2.0
-        anim_out = Animation(scale_x=0.02, d=half, t="in_quad")
-        anim_in = Animation(scale_x=1.0, d=half, t="out_quad")
+        anim_out = Animation(scale_x=0.02, lift=1.06, d=half, t="in_out_sine")
+        anim_in = Animation(scale_x=1.0, lift=1.0, d=half, t="in_out_sine")
 
         def on_out(*args):
             self.source = face_src
@@ -217,7 +220,7 @@ class Root(FloatLayout):
         self.card.flip(asset(face))
         self.state["flipped"] = True
         save_state(self.state_path, self.state)
-        Clock.schedule_once(self._show_text, 0.7)
+        Clock.schedule_once(self._show_text, 1.2)
 
     def _show_text(self, *args):
         Animation(opacity=1, d=0.25).start(self.label)
