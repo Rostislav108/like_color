@@ -19,9 +19,6 @@ requirements = python3,kivy
 orientation = portrait
 fullscreen = 0
 
-# Разрешения не запрашиваем — приложение работает офлайн
-android.permissions =
-
 # Андроид
 android.api = 33
 android.minapi = 24
