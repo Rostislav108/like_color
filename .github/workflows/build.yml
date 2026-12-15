@@ -44,6 +44,22 @@ jobs:
           p.write_text(s)
           PY
 
+      - name: Prepare p4a (skip charset-normalizer wheel)
+        run: |
+          mkdir -p .buildozer/android/platform
+          git clone --depth 1 -b master https://github.com/kivy/python-for-android.git .buildozer/android/platform/python-for-android
+          python - <<'PY'
+          from pathlib import Path
+
+          p = Path(".buildozer/android/platform/python-for-android/pythonforandroid/build.py")
+          s = p.read_text()
+          old = '        if pure_python:\n            # Direct whl file to avoid resolving again\n            processed_modules.append(module["download_info"]["url"])'
+          new = '        if pure_python and mname.lower() != "charset-normalizer":\n            processed_modules.append(module["download_info"]["url"])'
+          print("patch found:", old in s)
+          s = s.replace(old, new)
+          p.write_text(s)
+          PY
+
       - name: Build APK
         run: |
           buildozer -v android debug

@@ -14,7 +14,7 @@ source.include_exts = py,png,jpg,kv,json,atlas
 version = 1.0
 
 # Зависимости
-requirements = python3,kivy,charset-normalizer==3.3.2
+requirements = python3,kivy
 
 orientation = portrait
 fullscreen = 0
