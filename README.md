@@ -43,27 +43,26 @@ like_color/
 
 ## Сборка APK
 
-Локально (Linux/macOS или WSL):
+Через GitHub Actions (ubuntu-latest): коммит в ветку `main` запускает workflow **Build APK**,
+сборка — `buildozer android release` с подписью ключом `like_color.keystore`
+(переменные `P4A_RELEASE_*` заданы в workflow). Результат лежит в артефактах
+запуска (Actions → нужный запуск → Artifacts → `like-color-apk`).
 
-```bash
-pip install buildozer cython==0.29.36
-buildozer android debug
-# готовый файл: bin/likecolor-1.0-arm64-v8a-debug.apk
-```
-
-Через GitHub Actions: коммит в ветку `main` запускает workflow **Build APK**,
-результат (файл `.apk`) лежит в артефактах запуска (Actions → нужный запуск →
-Artifacts → `like-color-apk`).
+Локально (Linux/macOS или WSL): `buildozer android release` с теми же переменными
+`P4A_RELEASE_KEYSTORE`, `P4A_RELEASE_KEYSTORE_PASSWD`, `P4A_RELEASE_KEYALIAS`,
+`P4A_RELEASE_KEYALIAS_PASSWD`.
 
 ## Готовый файл
 
-`likecolor-1.0-arm64-v8a-debug.apk` (42 МБ) лежит рядом с проектом:
-`G:\like_color\likecolor-1.0-arm64-v8a-debug.apk`
+`likecolor-1.2-arm64-v8a-release.apk` (40,7 МБ) лежит рядом с проектом:
+`G:\like_color\likecolor-1.2-arm64-v8a-release.apk`
 
-- пакет: `org.likecolor.likecolor`, версия 1.0, minSdk 24 (Android 7.0+), targetSdk 33;
+- пакет: `org.likecolor.likecolor`, версия **1.2** (release), minSdk 24 (Android 7.0+), targetSdk 33;
 - архитектура: arm64-v8a;
-- подпись: debug-ключ (для публикации в RuStore лучше собрать release и подписать
-  собственным keystore).
+- **release-сборка** (не debuggable), подписана собственным ключом
+  `like_color.keystore` (alias `likecolor`, пароль `likecolor2026`);
+- подходит для RuStore и установки обычным пользователям;
+- **если раньше стояла debug-версия — её нужно удалить**: подписи разные, поверх не встанет.
 
 ## Публикация в RuStore (кратко)
 
