@@ -66,9 +66,14 @@ jobs:
           p.write_text(s)
           PY
 
-      - name: Build APK
+      - name: Build APK (release)
+        env:
+          P4A_RELEASE_KEYSTORE: ${{ github.workspace }}/like_color.keystore
+          P4A_RELEASE_KEYSTORE_PASSWD: likecolor2026
+          P4A_RELEASE_KEYALIAS: likecolor
+          P4A_RELEASE_KEYALIAS_PASSWD: likecolor2026
         run: |
-          buildozer -v android debug
+          buildozer -v android release
 
       - name: Upload APK
         uses: actions/upload-artifact@v4

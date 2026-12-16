@@ -11,7 +11,7 @@ package.domain = org.likecolor
 source.dir = .
 source.include_exts = py,png,jpg,kv,json,atlas
 
-version = 1.1
+version = 1.2
 
 # Зависимости
 requirements = python3,kivy
@@ -27,6 +27,7 @@ android.ndk = 25b
 android.archs = arm64-v8a
 android.allow_backup = True
 android.accept_sdk_license = True
+android.release_artifact = apk
 
 # Иконка и заставка
 icon.filename = %(source.dir)s/assets/icon.png
